@@ -1,0 +1,1988 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   
+      <title>Legenda Sancti Guilielmi &#8212; Synopsis: 13th-century MS and Renda 1581</title>
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><style>
+          body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f3f4f6;margin:16px;line-height:1.35;color:#111827;}
+          a{color:#2563eb;text-decoration:none}
+          a:hover{text-decoration:underline}
+          .page{max-width:1200px;margin:0 auto;}
+          .topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+          .brand{font-weight:800;color:#1d4ed8;margin:0;font-size:1.25rem;}
+          .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #d1d5db;border-radius:999px;background:#fff;font-size:.9rem;}
+          .pill b{color:#111827}
+          .grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:12px;}
+          .grid2b{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+          @media (max-width: 980px){.grid2,.grid2b{grid-template-columns:1fr}}
+          .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+          .card h2{margin:0 0 8px 0;font-size:1.05rem;}
+          .metaRow{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;margin:6px 0;}
+          .k{color:#6b7280;font-size:.85rem;min-width:120px;}
+          .v{color:#111827}
+          .small{color:#6b7280;font-size:.9rem}
+          .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+          .chip{display:inline-flex;gap:6px;align-items:center;padding:4px 8px;border-radius:999px;border:1px solid #e5e7eb;background:#f9fafb;font-size:.85rem;color:#374151;}
+          .chip .dot{width:8px;height:8px;border-radius:99px;background:#93c5fd;display:inline-block}
+          .sectionTitle{margin:14px 0 8px 0;font-weight:800;color:#111827;font-size:1.05rem;}
+          .mapWrap{height:360px;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;}
+          #placesMap{height:360px;width:100%;}
+          .lists{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+          @media (max-width: 980px){.lists{grid-template-columns:1fr}}
+          .entityList{display:flex;flex-direction:column;gap:10px;}
+          .entityCard{border:1px solid #e5e7eb;border-radius:14px;padding:10px;background:#fff;}
+          .entityHead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+          .entityName{font-weight:800;color:#111827}
+          .entityId{font-size:.8rem;color:#6b7280;background:#f9fafb;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;}
+          .entityRole{margin-top:6px;color:#374151}
+          .entityMeta{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+          .badge{font-size:.8rem;border:1px solid #e5e7eb;background:#f9fafb;border-radius:999px;padding:2px 8px;color:#374151}
+          .anchor{scroll-margin-top:12px}
+
+          /* Synopsis styling */
+          .unit{background:#fff;border:1px solid #d1d5db;border-radius:14px;padding:12px;margin:12px 0;}
+          .unitHead{border-top:1px solid #e5e7eb;margin-top:8px;padding-top:8px;margin-bottom:8px;color:#1d4ed8;font-weight:700;}
+          .unitN{display:inline-block;padding:2px 8px;border:1px solid #d1d5db;border-radius:999px;background:#f3f4f6;font-size:0.9em;color:#111827;margin-right:8px;}
+          .unitIntro{margin:0 0 10px 0;padding:8px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;color:#1e3a8a;font-size:0.95em;}
+          table.syn{width:100%;border-collapse:separate;border-spacing:10px;margin-bottom:6px;}
+          td.col{width:50%;vertical-align:top;background:#fafafa;border:1px solid #e5e7eb;border-radius:12px;padding:10px;}
+          .colTitle{margin:0 0 10px 0;font-weight:800;color:#111827;}
+          table.typeRows{width:100%;border-collapse:separate;border-spacing:10px;}
+          td.typeCol{width:50%;vertical-align:top;background:#fafafa;border:1px solid #e5e7eb;border-radius:12px;padding:10px;}
+          .seg{display:block;padding:6px 8px;margin:6px 0;border-left:4px solid #9ca3af;border-radius:10px;background:#fff;}
+          .segType{display:inline-block;font-size:0.75em;padding:1px 6px;border:1px solid #d1d5db;border-radius:999px;background:#f9fafb;color:#374151;margin-right:6px;}
+          .xref{display:inline-block;font-size:0.75em;padding:1px 6px;border:1px solid #cbd5e1;border-radius:999px;background:#f8fafc;color:#475569;margin-left:6px;}
+          .gap{display:inline-block;font-style:italic;color:#6b7280;padding:0 4px;}
+          .noteMargin{display:block;padding:6px 8px;margin:6px 0;border-left:4px solid #a78bfa;border-radius:10px;background:#f5f3ff;}
+          .noteLabel{display:inline-block;font-size:0.75em;padding:1px 6px;border:1px solid #c4b5fd;border-radius:999px;background:#fff;color:#5b21b6;margin-right:6px;}
+          .t-authorial-stance{border-left-color:#60a5fa;background:#eff6ff;}
+          .t-authorial-fear{border-left-color:#f87171;background:#fef2f2;}
+          .t-institutional-display{border-left-color:#34d399;background:#ecfdf5;}
+          .t-miracle-status,.t-miracle-event{border-left-color:#f59e0b;background:#fffbeb;}
+          .t-conflict,.t-accusation{border-left-color:#ef4444;background:#fef2f2;}
+          .t-speech,.t-speech-and-institution{border-left-color:#2563eb;background:#eff6ff;}
+          .t-departure{border-left-color:#6b7280;background:#f3f4f6;}
+          .missing{color:#9ca3af;font-style:italic;}
+          .pb{margin:0 2px;color:#6b7280;}
+
+          /* entity links in text */
+          .ent{padding:1px 4px;border-radius:6px;border:1px solid #e5e7eb;background:#f9fafb}
+          .ent.person{border-color:#bfdbfe;background:#eff6ff}
+          .ent.place{border-color:#bbf7d0;background:#ecfdf5}
+        </style></head>
+   <body>
+      <div class="page">
+         <div class="topbar">
+            <h1 class="brand">Legenda Sancti Guilielmi &#8212; Synopsis: 13th-century MS and Renda 1581</h1>
+         </div>
+         <div class="grid2">
+            <div class="card">
+               <h2>TEI header metadata</h2>
+               <div class="metaRow">
+                  <div class="k">Title</div>
+                  <div class="v">Legenda Sancti Guilielmi &#8212; Synopsis: 13th-century MS and Renda 1581</div>
+               </div>
+               <div class="metaRow">
+                  <div class="k">Responsibility</div>
+                  <div class="v">compiled by &#8212; Michelle De Paola</div>
+               </div>
+               <div class="metaRow">
+                  <div class="k">Authority</div>
+                  <div class="v">VeDPH Venice Centre for Digital and Public Humanities</div>
+               </div>
+               <div class="metaRow">
+                  <div class="k">Publication place</div>
+                  <div class="v">Venice, Italy</div>
+               </div>
+               <div class="metaRow">
+                  <div class="k">Licence.OS</div>
+                  <div class="v"><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div>
+               </div>
+               <div class="sectionTitle">Witnesses</div>
+               <div class="chips"><span class="chip"><span class="dot"></span><b>msXIII</b> &#8212; 13th-century manuscript, Montevergine, Beneventan script.</span><span class="chip"><span class="dot"></span><b>renda1581</b> &#8212; Felix Renda, Vita Sancti Guilielmi, Naples 1581.</span></div>
+               <div class="sectionTitle">Jump to</div>
+               <div class="chips"><span class="chip"><a href="#persons">Persons</a></span><span class="chip"><a href="#places">Places</a></span><span class="chip"><a href="#synopsis">Synopsis</a></span></div>
+            </div>
+            <div class="card">
+               <h2>Places map</h2>
+               <div class="small">Markers come from <code>&lt;listPlace&gt;</code> where <code>&lt;geo&gt;lat, lon&lt;/geo&gt;</code> is available.
+               </div>
+               <div class="mapWrap" style="margin-top:10px;">
+                  <div id="placesMap"></div>
+               </div>
+            </div>
+         </div>
+         <div class="lists" style="margin-top:12px;">
+            <div class="card anchor" id="persons">
+               <h2>Persons</h2>
+               <div class="entityList">
+                  <div class="entityCard" id="person-p_albertus">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Albertus</b></div>
+                     </div>
+                     <div class="entityRole">Monk received into Guilielmus&#8217; community; later designated as superior/abbot in Renda (and implied leadership in the foundation
+                        phase).
+                     </div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_baiulus_mercuriani">
+                     <div class="entityHead">
+                        <div class="entityName"><b>baiulus Mercuriani</b></div>
+                     </div>
+                     <div class="entityRole">Local official (baiulus) to whom the saint is brought by castle guards; releases him after recognising sanctity. Anonymous
+                        in both witnesses.
+                     </div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_carolus_v">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Carolus</b></div>
+                     </div>
+                     <div class="entityRole">Imperator Romanorum Augustus; confirmer of privileges</div>
+                     <div class="entityMeta"><span class="badge">Wikipedia: https://it.wikipedia.org/wiki/Carlo_V_d%27Asburgo</span></div>
+                  </div>
+                  <div class="entityCard" id="person-p_constantia_regis">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Constantia</b></div>
+                     </div>
+                     <div class="entityRole">Regis filia; monialis Montis Virginis; donor of Mercuriani territory</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_faber_ferrarius">
+                     <div class="entityHead">
+                        <div class="entityName"><b>faber ferrarius</b></div>
+                     </div>
+                     <div class="entityRole">Hospitator of Guilielmus during the early pilgrimage episode; provides the iron circles for bodily mortification. Anonymous
+                        in both witnesses.
+                     </div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_felix_renda">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Felix Renda</b></div>
+                     </div>
+                     <div class="entityRole">Editor/compilator of the 1581 printed edition; author of prefatory materials.</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_gregorius_xiii">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Gregorius</b></div>
+                     </div>
+                     <div class="entityRole">Pontifex Romanus; grantor of indulgences and exemptions</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_gualterius">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Gualterius</b></div>
+                     </div>
+                     <div class="entityRole">Ligure architectus with a withered arm (brachium aridum); miraculously healed during the construction of the church on Mons
+                        Virginis; later becomes disciple of Guilielmus (Renda 1581).
+                     </div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_guido_de_ferreriis">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Guido de Ferreriis</b></div>
+                     </div>
+                     <div class="entityRole">Dedicatee in the 1581 paratext (cardinal)</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_guilielmus">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Guilielmus</b></div>
+                     </div>
+                     <div class="entityRole">Subject of the Vita; founder of Montevergine</div>
+                     <div class="entityMeta"><span class="badge">dates: 1085&#8211;1142</span><span class="badge">VIAF: 190751093</span><span class="badge">Wikidata: Q2197784</span></div>
+                  </div>
+                  <div class="entityCard" id="person-p_henricus_v">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Henricus</b></div>
+                     </div>
+                     <div class="entityRole">Romanorum Imperator Augustus; husband of Constantia</div>
+                     <div class="entityMeta"><span class="badge">Wikipedia: https://it.wikipedia.org/wiki/Enrico_V_del_Sacro_Romano_Impero</span></div>
+                  </div>
+                  <div class="entityCard" id="person-p_iacobus_apostolus">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Iacobus</b></div>
+                     </div>
+                     <div class="entityRole">Apostle James; pilgrimage shrine in the itinerary frame.</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_iacobus_pater">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Iacobus</b></div>
+                     </div>
+                     <div class="entityRole">Addressee of the Prologus (pater / superior), as named in the MS.</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_io_franciscus_lombardus">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Ioannes Lombardus</b></div>
+                     </div>
+                     <div class="entityRole">Author of the Octastichon addressed to Felice Renda.</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_iohannes_discipulus">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Iohannes</b></div>
+                     </div>
+                     <div class="entityRole">Disciple/holy companion of Guilielmus; appears as an abbot/founder figure (linked to Genusium and later the East/Gargano in
+                        Renda).
+                     </div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_iohannes_episc_avellino">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Ioannes</b></div>
+                     </div>
+                     <div class="entityRole">Bishop of Avellino who consecrates/dedicates the church.</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_lucius_iii">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Lucius</b></div>
+                     </div>
+                     <div class="entityRole">Sanctae Sedis Pontifex Maximus</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_matrona_atripaldum">
+                     <div class="entityHead">
+                        <div class="entityName"><b>matrona</b></div>
+                     </div>
+                     <div class="entityRole">Unnamed woman in Atripaldum who hosts Guilielmus and is consulted about the mountain hermit/water.</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_paulus_regius">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Paulus Regius</b></div>
+                     </div>
+                     <div class="entityRole">Neapolitan theologian</div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_petrus_socius_mons">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Petrus</b></div>
+                     </div>
+                     <div class="entityRole">Companion/guide associated with the ascent to the Virgilian/Virginian mountain and the search for water. (Do not confuse with
+                        &#8220;miles Petrus&#8221; in another episode: encode separately if needed.)
+                     </div>
+                     <div class="entityMeta"></div>
+                  </div>
+                  <div class="entityCard" id="person-p_roggerius_rex">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Rogerius</b></div>
+                     </div>
+                     <div class="entityRole">King mentioned as political pacifier/liberator of Apulia from robbers; part of historical framing in both witnesses.</div>
+                     <div class="entityMeta"><span class="badge">Wikipedia: https://it.wikipedia.org/wiki/Ruggero_II_di_Sicilia</span></div>
+                  </div>
+               </div>
+            </div>
+            <div class="card anchor" id="places">
+               <h2>Places</h2>
+               <div class="entityList">
+                  <div class="entityCard" id="place-apulia">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Apulia</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> Southern Italian region where several key events occur.
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('apulia');">
+                           Center map here
+                           </a></div>
+                  </div>
+                  <div class="entityCard" id="place-atripaldum">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Atripaldum</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> Village at the foot of Mons Virginis where Guilielmus lodges before ascending the mountain.
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('atripaldum');">
+                           Center map here
+                           </a></div>
+                  </div>
+                  <div class="entityCard" id="place-avellinum">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Avellinum</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> Episcopal seat of Bishop Ioannes, who consecrates the church in 1124.
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('avellinum');">
+                           Center map here
+                           </a></div>
+                  </div>
+                  <div class="entityCard" id="place-beneventum">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Beneventum</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> City of origin of the Beneventan citizen mentioned in the miracle narrative.
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('beneventum');">
+                           Center map here
+                           </a></div>
+                  </div>
+                  <div class="entityCard" id="place-genusium">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Genusium</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> Location of the monastery founded by Ioannes (exact identification debated).
+                     </div>
+                  </div>
+                  <div class="entityCard" id="place-hierosolyma">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Hierosolyma</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> Intended destination of Guilielmus&#8217; pilgrimage (propositum peregrinationis).
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('hierosolyma');">
+                           Center map here
+                           </a></div>
+                  </div>
+                  <div class="entityCard" id="place-liguria">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Liguria</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> Region of origin of the architect Gualterius in the Renda narrative.
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('liguria');">
+                           Center map here
+                           </a></div>
+                  </div>
+                  <div class="entityCard" id="place-mons_lacenus">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Mons Lacenus</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> Later eremitic residence of Guilielmus after leaving Montevergine.
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('mons_lacenus');">
+                           Center map here
+                           </a></div>
+                  </div>
+                  <div class="entityCard" id="place-mons_virginis">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Mons Virginis</b></div>
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('mons_virginis');">
+                           Center map here
+                           </a></div>
+                  </div>
+                  <div class="entityCard" id="place-nuscana_civitas">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Nuscana Civitas</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> Civic reference point near Mons Lacenus in the Renda narrative.
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('nuscana_civitas');">
+                           Center map here
+                           </a></div>
+                  </div>
+                  <div class="entityCard" id="place-orea">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Orea</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> Place near which Guilielmus is assaulted by brigands.
+                     </div>
+                  </div>
+                  <div class="entityCard" id="place-salernum">
+                     <div class="entityHead">
+                        <div class="entityName"><b>Salernum</b></div>
+                     </div>
+                     <div class="small" style="margin-top:8px;"><b>Role:</b> City where Guilielmus acquires the iron lorica.
+                     </div>
+                     <div style="margin-top:8px;"><a href="javascript:void(0)" onclick="focusPlace('salernum');">
+                           Center map here
+                           </a></div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="card anchor" id="synopsis" style="margin-top:12px;">
+            <h2>Synopsis</h2>
+            <div class="unit">
+               <div class="unitHead"><span class="unitN">Unit 01</span>Prologus / Praefatio
+               </div>
+               <div class="unitIntro">Prologus/Praefatio: the MS frames writing as moral edification and a &#8220;curative&#8221; response to a present crisis (charity grown
+                  cold), transmitting the saint&#8217;s life and miracles to rekindle faith; Renda reverses the frame, opening with an accumulative
+                  celebration of Montevergine as a visible &#8220;sacred city,&#8221; consolidating institutional memory through privileges, confirmations,
+                  and public authority.
+               </div>
+               <table class="syn">
+                  <tr>
+                     <td class="col">
+                        <div class="colTitle">MS (13th century)</div>
+                     </td>
+                     <td class="col">
+                        <div class="colTitle">Renda (1581)</div>
+                     </td>
+                  </tr>
+               </table>
+               <table class="typeRows">
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-authorial-stance"><span class="segType">authorial-stance</span> Nostre parvitatis non toleranda ingenio, et que sunt stupenda intuitu,
+                                           summorum etiam virorum eloquentiam ac subtilitatis acumen facile possent excedere.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-authorial-stance"><span class="segType">authorial-stance</span> Ut describerem, animo me movit.
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-purpose-writing"><span class="segType">purpose-writing</span> Ad multorum scilicet edificationem, beati Guilielmi,
+                                           cuius vicem Dei gratia geris, vitam ut obitum scriptis
+                                           transmittere posteris nec, ad summi regis honorem et gloriam,
+                                           inerti occultare silentio que pro ipsius vite meritis divina
+                                           misericordia fuerit operata.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-purpose-writing"><span class="segType">purpose-writing</span> 
+                                           Sanctitas cum miraculorum copia,
+                                           ipsius monasterii fundatoris vita,
+                                           sanctissimi Patris religionis virorum
+                                           et multitudinis eiusdem ac aliorum sanctorum,
+                                           ut describerem, animo me movit.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-institutional-display"><span class="segType">institutional-display</span> 
+                                           In maximum celebratissimae Sacrae Montis Virginis de Monte Monasterium,
+                                           magna fidelium devotio, Italiae huius regni populorum concursus;
+                                           ambitus montis cacumen; lata via; vestibula plana;
+                                           claustra splendidissima; imperialia moenia;
+                                           alta aedificia; magnifica tecta; religiosissima sacella;
+                                           sanctissimae Virginis magnae Matris imago;
+                                           reliquiarum et sanctorum corporum numerus.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-mandate-writing"><span class="segType">mandate-writing</span> Dignata michi est, venerande <a class="ent person" href="#person-p_iacobus_pater">Iacobe</a> pater, iniungere vestre sanctitatis religio.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-mandate-writing"><span class="segType">mandate-writing</span> Res magnae magno patrocinio indigent.
+                                           Vita Divi <a class="ent person" href="#person-p_guilielmus">Guilielmi</a>,
+                                           tui authoris et ducis,
+                                           tum mulierum religiosarum tum virorum,
+                                           qui ex loco in quo ipse Sanctus aetatem duxit
+                                           et nobis aedem suis manibus aedificavit,
+                                           Sacri Montis Virginis dicuntur,
+                                           merito in tuo nomine apparebit.
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-institutional-legitimation"><span class="segType">institutional-legitimation</span> Illustrissimo ac Reverendissimo Domino
+                                           <a class="ent person" href="#person-p_guido_de_ferreriis">Guido de Ferreriis</a>,
+                                           Vercellensi,
+                                           Sanctae Romanae Ecclesiae Cardinali
+                                           tituli Sanctorum Viti et Modesti.
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-miracle-status"><span class="segType">miracle-status</span> Dum quod cepero consumare non valeam.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-miracle-status"><span class="segType">miracle-status</span> 
+                                           Miraculum aridi brachii;
+                                           miraculum de lapide a duobus bobus vecto;
+                                           miraculum de muliere Beneventi;
+                                           miraculum de apro vastante hortulum;
+                                           miraculum de puella lunatica;
+                                           miraculum de aqua conversa in vinum;
+                                           miraculum de meretrice;
+                                           miraculum de paralytico;
+                                           miraculum de puella daemoniaca;
+                                           miraculum de igne extincto.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-liturgical-integration"><span class="segType">liturgical-integration</span> Officium Sancti Guilielmi. Officium Sancti Amati.
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-saint-representation"><span class="segType">saint-representation</span> Ad summi regis honorem et gloriam.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-saint-representation"><span class="segType">saint-representation</span> Cuius Sancti Patris meritis religio brevi monasteriis innumerata magnificata fuit.
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-political-legitimation"><span class="segType">political-legitimation</span> <a class="ent person" href="#person-p_roggerius_rex">Rogerius Rex</a>
+                                           sanctitatem eius veneratus observavit.
+                           
+                                           <a class="ent person" href="#person-p_constantia_regis">Constantia</a>,
+                                           regis filia,
+                                           huius religionis habitu induta,
+                                           monialis effecta,
+                                           terram Mercuriani monasterio donavit,
+                                           una cum viro suo
+                                           <a class="ent person" href="#person-p_henricus_v">Henrico V</a>,
+                                           Romanorum Imperatore.
+                           
+                                           Postea
+                                           <a class="ent person" href="#person-p_carolus_v">Carolus V</a>
+                                           Imperator Romanorum Augustus
+                                           privilegia confirmavit et stabilivit.
+                           
+                                           <a class="ent person" href="#person-p_lucius_iii">Lucius III</a>
+                                           Pontifex Maximus
+                                           et
+                                           <a class="ent person" href="#person-p_gregorius_xiii">Gregorius XIII</a>
+                                           indulgentiarum et exemptionum privilegiis
+                                           illustraverunt praedictam religionem.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-authorial-fear"><span class="segType">authorial-fear</span> Vereor quippe non modicum ne, si quod arduissimum est ac difficillimum
+                                           tractare incipiam perfectionis sapientie viris, dum quod cepero consumare
+                                           non valeam, non immerito ridiculus fiam et, quod gravius est,
+                                           tam sancti viri laudibus dampnum inferat nostre rusticitas eloquentie.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-moral-diagnosis"><span class="segType">moral-diagnosis</span> In nostris quippe temporibus, in quibus secundum dominicum dictum,
+                                           se ipsos amantium multorum caritas iam refrixit.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-burden-writing"><span class="segType">burden-writing</span> Gravissimi ponderis sarcinam humeris vehementer formido.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-textual-closure"><span class="segType">textual-closure</span> Explicit prologus.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-textual-closure"><span class="segType">textual-closure</span> BENEDICTUS DEUS.
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="unit">
+               <div class="unitHead"><span class="unitN">Unit 02</span>Incipit, Pueritia, and Interiority
+               </div>
+               <div class="unitIntro">Incipit and early formation: both texts share the nobilitas-topos, but the MS emphasizes inner rumination and rational detachment,
+                  whereas Renda streamlines motivation and accelerates narrative action.
+               </div>
+               <table class="syn">
+                  <tr>
+                     <td class="col">
+                        <div class="colTitle">MS (13th century)</div>
+                     </td>
+                     <td class="col">
+                        <div class="colTitle">Renda (1581)</div>
+                     </td>
+                  </tr>
+               </table>
+               <table class="typeRows">
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-nobilitas-topos"><span class="segType">nobilitas-topos</span> nobili progenie, morum quidem nobilitate longe preclarior.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-nobilitas-topos"><span class="segType">nobilitas-topos</span> patria ortus nobili progenie natus, morum nobilitate pr&aelig;clarior.
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-rational-detachment"><span class="segType">rational-detachment</span> queque huius mundi vanitati obnoxia, non solum quasi sterilia et nullum afferentia fructum,
+                                           procul a se animo removit, verum etiam aborrendo contempsit.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-active-sanctity"><span class="segType">active-sanctity</span> non tamen umquam iocis ceterisque puerilibus oblectamentis animum dedit, set, morum gravitate puerilem transcendens etatem
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-meditative-rumination"><span class="segType">meditative-rumination</span> assidue volvebat in animo qualiter, patria suisque omnibus derelictis,
+                                           ad Dei servitium liberius convolaret.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-moral-certification"><span class="segType">moral-certification</span> nullo vitio animum dedit.
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-resolute-action"><span class="segType">resolute-action</span> mundi dilectamenta contemnens, sola diuina mente, revolutus
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-immediate-departure"><span class="segType">immediate-departure</span> patriam suoque relinquens, ut ad Dei servitium libere euolaret.
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="unit">
+               <div class="unitHead"><span class="unitN">Unit 03</span>Peregrinatio and Faber&#8217;s Episode
+               </div>
+               <div class="unitIntro">Peregrinatio and the blacksmith: in the MS, authority is grounded in obedience and spiritual submission (ascetic practice
+                  defended from within); in Renda, the episode becomes more &#8220;navigable,&#8221; supported by paratext and a more externalized rhetoric
+                  of legitimacy.
+               </div>
+               <table class="syn">
+                  <tr>
+                     <td class="col">
+                        <div class="colTitle">MS (13th century)</div>
+                     </td>
+                     <td class="col">
+                        <div class="colTitle">Renda (1581)</div>
+                        <div class="noteMargin"><span class="noteLabel">margin</span>Habitu albo sacrae religionis induitur
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+               <table class="typeRows">
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-habit-assumptio"><span class="segType">habit-assumptio</span> 
+                                           Quartum decimum igitur hec salutaria meditans annum egressus, habitum sacre religionis assumpsit satisque
+                           suo faciens desiderio,
+                                           relicta patria, una contextus clamide, nudis etiam pedibus ad beati <a class="ent person" href="#person-p_iacobus_apostolus">Iacobi</a>
+                                           aliorumque sanctorum sacra visendum limina, impiger est iter aggressus.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-habit-assumptio"><span class="segType">habit-assumptio</span> 
+                                           Quartumdecimum annum attingens,
+                                           habitu albo sacrae religionis est indutus,
+                                           nudus pedibus unaque veste,
+                                           coeptus paupertatis exemplo Christum imitans;
+                                           sancti Sepulcrum,
+                                           beati Iacobi Apostoli,
+                                           aliorumque sanctorum templa visere cupiens,
+                                           iter aggreditur.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-hospitality-ritual"><span class="segType">hospitality-ritual</span> 
+                                           Erat in ea quidam <a class="ent person" href="#person-p_faber_ferrarius">faber ferrarius</a>, homo quidem magne religionis et Deum timens, cui hospitalitatis gratia Deo accepto,
+                                           iam diuturni usus in morem converterant, diebus singulis pauperibus dare hospitia, eosque post reffectionem,
+                           lotis a se pedibus,
+                                           ad nocturnam quietem stratis lectulis invitare.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-hospitality-ritual"><span class="segType">hospitality-ritual</span> 
+                                           In quandam urbem circa noctis crepusculum adveniens,
+                                           a quodam <a class="ent person" href="#person-p_faber_ferrarius">fabro ferrario</a>,
+                                           magnae religionis viro,
+                                           fuit susceptus hospitio.
+                                           Is Dominum amans,
+                                           Domini servis hospitalitatem impendens,
+                                           hospitum pedibus lotis,
+                                           comedenda non pauca parabat.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-ascetic-practice"><span class="segType">ascetic-practice</span> 
+                                           Apud quem Dei famulus cum aliis hospitatus, sicud a primo die sue peregrinationis statuerat, solo pane et
+                           aqua refectus,
+                                           cetera eius humanitatis suscipere nolens officia, quietis tempore secundum morem nuda requievit in humo.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-ascetic-practice"><span class="segType">ascetic-practice</span> 
+                                           A quo confessor sanctus,
+                                           solo pane et aqua refectus,
+                                           cetera sibi apposita renuens,
+                                           ad nocturnam quietem stratis lectulis invitatus,
+                                           quietis tempore nudus requievit in humo.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-ascetic-defense"><span class="segType">ascetic-defense</span> 
+                                           Et ille: Absit, absit, ut in fraterne dilectionis obsequis numquam fuerit aliqua michi contemptio vel, quod
+                           a Deo creata et humanis usibus deputata,
+                                           velut sordidam aborrescam. Set, quoniam meorum sum non immemor delictorum, deliciosioribus cibis et potibus
+                           sicud plerique peccatores abstineo.
+                                           Ceterum, quod vestre humilitatis non suscepi officia, ne arrogantiae queso ascribas nec contemptioni adtribuas,
+                           set quod vestre sanctitatis officiis
+                                           me miserum et peccatorem indignum conspicio et quod superbienti et periture parcere carni, nepharium esse
+                           existimo.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-ascetic-defense"><span class="segType">ascetic-defense</span> 
+                                           Absit ut in caritatis obsequiis,
+                                           a Deo creata et humano usui deputata,
+                                           abhorrendo reculem,
+                                           nec tua non amem obsequia;
+                                           sed Christi vestigia sequens,
+                                           a delitiosis cibis potuque, ut possum, abstineo.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="unit">
+               <div class="unitHead"><span class="unitN">Unit 04</span>The Iron Hoops and Secrecy
+               </div>
+               <div class="unitIntro">The iron hoops: technical description is closely shared, yet the MS builds secrecy as a narrative ethic, while Renda shifts
+                  interpretive force to the margin and to rapid moral decoding.
+               </div>
+               <table class="syn">
+                  <tr>
+                     <td class="col">
+                        <div class="colTitle">MS (13th century)</div>
+                     </td>
+                     <td class="col">
+                        <div class="colTitle">Renda (1581)</div>
+                        <div class="noteMargin"><span class="noteLabel">margin</span>Circulis ferreis carnem macerat
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+               <table class="typeRows">
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-technical-description"><span class="segType">technical-description</span> Duos ergo michi circulos ferreos ad hunc modum facias, ut eorum unus ventrem pectus alter circundet, a quorum inferiori brachia
+                           duo ferrea porrigantur, unum a dextro latere alterum a sinistro. Que per humeros ad alteram inferioris circuli partem pervenientia,
+                           utrimque predictis circulis fortiter clavis colligentur.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-technical-description"><span class="segType">technical-description</span> 
+                                           Quorum altero pectus,
+                                           altero ventrem circumdaret,
+                                           et per humeros duae protenderentur laminae ferreae,
+                                           strictis clavibus circuli utrisque colligarentur.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-interior-discipline"><span class="segType">interior-discipline</span> Tu autem quod petiero, sicut libenter attribues, ita rogo ut in silentio habeas, et quod dederis pretium, ad nullius precor
+                           aures.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="unit">
+               <div class="unitHead"><span class="unitN">Unit 05</span>The Blind Man&#8217;s Miracle: From Habit to a Crisis of Humility
+               </div>
+               <div class="unitIntro">The blind man&#8217;s miracle: both preserve the prodigy and the saint&#8217;s refusal of personal glory, but the MS expands the episode
+                  into a fuller drama of humility and reputation, whereas Renda segments it as a discrete, quickly consultable miracle unit.
+               </div>
+               <table class="syn">
+                  <tr>
+                     <td class="col">
+                        <div class="colTitle">MS (13th century)</div>
+                     </td>
+                     <td class="col">
+                        <div class="colTitle">Renda (1581)</div>
+                        <div class="noteMargin"><span class="noteLabel">margin</span>Caecum illuminat
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+               <table class="typeRows">
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-incipit"><span class="segType">incipit</span> Per idem tempus, homo quidam erat in prefato loco, qui lumen amiserat oculorum.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-incipit"><span class="segType">incipit</span> 
+                                           Die quadam evenit ut Christi confessor
+                                           sub ardenti sole in solitariis rupibus Deum oraret.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-discovery-ritual"><span class="segType">discovery-ritual</span> Hunc dum forte ab agro redeuntem filia duceret, eminus aspiciens, tunc eidem e vestigio nuntiare curavit,
+                                           quod <a class="ent person" href="#person-p_guilielmus">Guilielmum</a> heremitam in rupe fixis genibus orantem videret.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-discovery-ritual"><span class="segType">discovery-ritual</span> 
+                                           Quo tempore oppidi vir erat oculorum lumine cassus,
+                                           quem redeuntem ab agro eius filia dum duceret,
+                                           eminus aspiciens eidem nuntiare curavit
+                                           Dei Sanctum orantem vidisse genibus saepe flexis in rupe;
+                                           sed caecus ductus a filia sancti
+                                           pedibus volutans,
+                                           ut lumen recipiat,
+                                           precibus petebat assiduus.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-scenography-contemplative"><span class="segType">scenography-contemplative</span> Erat namque sancto viro in consuetudine, dum maximus estus solis incumberet, ad rupem quandam exire
+                                           ubi verum solem iusticie totis nisibus implorare.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-petition"><span class="segType">petition</span> Qui protinus, spe sue salutis concepta, filiam orat, ut ad venerabilem Dei virum eum perduceret.
+                                           Cum ergo ad <a class="ent person" href="#person-p_guilielmus">Guilielmum</a> esset homo perductus,
+                                           provolutus ad genua eius, rei familiaris inopiam, curam alende sobolis pretendens,
+                                           miserabiliter cepit orare, ut, sui miseritus, lumen sibi rederet oculorum.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-humility-defense"><span class="segType">humility-defense</span> Quod ubi vir Domini audivit, id sue virtutis non esse commemorans, eius condolens infortunio,
+                                           cepit continuo ammonere, quatinus in tribulationibus a Dei servitio non cessaret.
+                                           Potens est enim, aiebat &laquo; qui percutit, et mederi &raquo;.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-humility-defense"><span class="segType">humility-defense</span> 
+                                           Quod vir Dei ut audivit, et id suae non esse virtutis commemorans,
+                                           caeco passiones ac tribulationes Dei visitationes esse nuntiat;
+                                           et dum haec loqueretur admonens, infirmus sopori datur.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-miracle-event"><span class="segType">miracle-event</span> Dum hec et his similia santus vir eum ammonens loqueretur, predictus homo sopori concessit.
+                                           Qui tandem, sompno evigilans, benedictione a sancto accepta, continuo ut est domum regressus,
+                                           lumen quod amiserat clarius quam umquam habuerat recepit.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-miracle-event"><span class="segType">miracle-event</span> 
+                                           Oratione facta, vir Dei
+                                           ut a somno surgeret dixit;
+                                           qui expergefactus, Sancti
+                                           intercessionis merito, visus lumen quod amiserat recepit clarius.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-ascetic-crisis"><span class="segType">ascetic-crisis</span> Quod ubi precipus humilitatis custos audivit, plurimum contristatus simulque veritus ne popularibus auris moveretur,
+                                           utcumque statuit inde recedere seque ad <a class="ent place" href="#place-hierosolyma">Hierosolymam</a> conferre.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-ascetic-crisis"><span class="segType">ascetic-crisis</span> 
+                                           Quo audito miraculo,
+                                           ingens sanctitatis increbuit publica fama;
+                                           quod Dei famulus audiens, et ne populari moveretur aura,
+                                           inde discedere statuit.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="unit">
+               <div class="unitHead"><span class="unitN">Unit 06</span>Ioannes, the Brigands, and the Vocational Vision: Discernment of Mission
+               </div>
+               <div class="unitIntro">Vocational unit (Ioannes &#8211; brigands &#8211; vision in fire): a highly stable narrative sequence; Renda strengthens the turning point
+                  through paratext (margin note) and compresses connective tissue, reinforcing the scene as an immediately identifiable node.
+               </div>
+               <table class="syn">
+                  <tr>
+                     <td class="col">
+                        <div class="colTitle">MS (13th century)</div>
+                     </td>
+                     <td class="col">
+                        <div class="colTitle">Renda (1581)</div>
+                        <div class="noteMargin"><span class="noteLabel">margin</span>In ignis flamma apparuit ei Dominus
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+               <table class="typeRows">
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-encounter"><span class="segType">encounter</span> 
+                                           Erat eo tempore magni meriti magnque nominis vir quidam Deo devotus nomine
+                                           <a class="ent person" href="#person-p_iohannes_discipulus">Iohannes</a>, pater cuiusdam monasterii,
+                                           quod iuxta <a class="ent place" href="#place-genusium">Genusium</a> ipse construxerat. De huius itaque sancti viri fama, cum predicte rei gratia faciens iter audisset,
+                                           opere pretium sui laboris esse putavit, si ab incepto itinere declinaret, causa colloquendi cum predicto Dei
+                           viro.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-encounter"><span class="segType">encounter</span> 
+                                           Eodem tempore quo iter aggreditur,
+                                           venerabilis vir
+                                           <a class="ent person" href="#person-p_iohannes_discipulus">Ioannes</a>
+                                           nomine,
+                                           cuiusdam Monasterii,
+                                           quod ipsemet iuxta <a class="ent place" href="#place-genusium">Genusium</a> aedificaverat pater existens,
+                                           eius Confessor Sanctus
+                                           fama motus, ut cum eo loqueretur,
+                                           ab incepto declinavit illic manere.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-spiritual-dialogue"><span class="segType">spiritual-dialogue</span> Ubi ergo in mutuos ruentes amplexus conveniunt, vicissimque datur copia fandi,
+                                           sermo inter eos non fuit (quid enim tales potius loquerentur?)
+                                           nisi de contemptu rerum mundanarum et celestium appetitu,
+                                           et qualiter soli Deo sit serviendum.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-spiritual-dialogue"><span class="segType">spiritual-dialogue</span> 
+                                           At ubi conveniunt,
+                                           in mutuos ruentes amplexus,
+                                           de mundi contemptu,
+                                           stimulis carnis,
+                                           diaboli fraudibus,
+                                           de fundamento virtutum,
+                                           caritate,
+                                           ac qualiter Deo sit serviendum,
+                                           sunt collocuti vicissim.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-pastoral-argument"><span class="segType">pastoral-argument</span> Altero die, profecturus a predicto viro, licentiam petiit,
+                                           insinuans quod orationis causa <a class="ent place" href="#place-hierosolyma">Hierosolymam</a> tendere vellet,
+                                           suumque desiderium amplius differre non posse.
+                                           Et ille: &laquo; Noli, frater, frustra fatigari,
+                                           noli quod adimplere non poteris, non profecturus incipere.
+                                           Maior est quippe ad fidelium salutem tua mora utilitas
+                                           quam propositi fieri pro voluntate participem &raquo;.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-pastoral-argument"><span class="segType">pastoral-argument</span> 
+                                           Altera die <a class="ent place" href="#place-hierosolyma">Hierosolymam</a> abeundi veniam petiit;
+                                           quod ne faceret,
+                                           cum eius praesentia fidelibus maior fuisset utilitas,
+                                           a patre praedicto saepius admonetur.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-historical-context"><span class="segType">historical-context</span> Cuius monitis ardore sancti itineris nolens prebere ascensum,
+                                           mox iter arripuit.
+                                           Qui cum iuxta <a class="ent place" href="#place-orea">Oream</a> devenisset,
+                                           a latronibus detentus, crudis est affectus verberibus.
+                                           Nondum etenim patruelia regna hereditario iure capessens,
+                                           ille iniquorum omnium metus, equitatis amator,
+                                           malorum omnium exterminator,
+                                           optimus siquidem tranquillatis et pacis patronus,
+                                           <a class="ent person" href="#person-p_roggerius_rex">Rogerius</a> videlicet,
+                                           rex magnificentissimus,
+                                           feliciter triumphans a rapacium et latronum faucibus <a class="ent place" href="#place-apulia">Apuliam</a> liberarat.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-historical-context"><span class="segType">historical-context</span> 
+                                           Cui nequaquam parens,
+                                           arrepto itinere,
+                                           iuxta <a class="ent place" href="#place-orea">Oream</a> devenit,
+                                           et a latronibus saevis flagellis fuit affectus.
+                                           Non dum enim patruelia regna hereditario iure
+                                           <a class="ent person" href="#person-p_roggerius_rex">Rogerius</a>
+                                           Rex capessens,
+                                           a Sarracenorum faucibus <a class="ent place" href="#place-apulia">Apuliam</a> liberarat.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-discernment-climax"><span class="segType">discernment-climax</span> In hoc tandem certis cognovit indiciis,
+                                           secundum Dei famuli dictum,
+                                           quod corde gerebat, opere complere non posse.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-discernment-climax"><span class="segType">discernment-climax</span> 
+                                           Quibus Dei Sanctus cognoscit indiciis
+                                           se quod corde gerebat
+                                           ac primum propositum opere non posse complere.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-forced-return"><span class="segType">forced-return</span> Necessitate itaque compellente,
+                                           ad predictum patrem sub omni est celeritate regressus.
+                                           A quo, dum per singulos dies fraterna dilectione,
+                                           ut secum cohabitaret, plurimum rogaretur,
+                                           ei Dominus in visu apparuit,
+                                           predicens quod et ipse per se congregationem fidelium esset facturus
+                                           ideoque oportere inde ipsum recedere,
+                                           alibi Domino serviturum.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-forced-return"><span class="segType">forced-return</span> 
+                                           Necessitate impellente,
+                                           propere ad praedictum
+                                           <a class="ent person" href="#person-p_iohannes_discipulus">Ioannem Patrem</a>
+                                           est reversus,
+                                           a quo in dies,
+                                           ut secum cohabitaret,
+                                           magna dilectione rogatur.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-divine-revelation"><span class="segType">divine-revelation</span> Et volutis ergo diebus quindecim,
+                                           predicti viri voluntati renunciavit,
+                                           prosequens diligenter que fuerant sibi iniuncta a Domino.
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-divine-revelation"><span class="segType">divine-revelation</span> 
+                                           Cui
+                                           <a class="ent person" href="#person-p_guilielmus">Guilielmo</a> Sanctissimo
+                                           nocte oranti
+                                           ignis flamma apparuit Dominus,
+                                           praedicens ipsum alibi Deo serviturum
+                                           et fidelium Congregationem esse facturum.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="unit">
+               <div class="unitHead"><span class="unitN">Unit 07</span>Lorica et Cophia: Ascetic Intensification and Concealment
+               </div>
+               <div class="unitIntro">Lorica and cophia: the MS foregrounds invisibility and fear of praise as moral strategy; Renda retains the ascetic armament
+                  but favors a quicker penitential reading, reinforced by marginal interpretation and indexing cues.
+               </div>
+               <table class="syn">
+                  <tr>
+                     <td class="col">
+                        <div class="colTitle">MS (13th century)</div>
+                     </td>
+                     <td class="col">
+                        <div class="colTitle">Renda (1581)</div>
+                        <div class="noteMargin"><span class="noteLabel">margin</span>Lorica magni ponderis carnem macerat
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+               <table class="typeRows">
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-itinerary"><span class="segType">itinerary</span> 
+                                           Inde itaque, accepta profectus licentia,
+                                           per montana iter facere coepit,
+                                           loca singula diligentius explorando
+                                           solitariae vitae convenientia.
+                                           Pervenit <a class="ent place" href="#place-atripaldum">Tripaldum</a>,
+                                           quod non multum distat a Virgiliano monte.
+                                           In hoc vico in domo cuiusdam
+                                           <a class="ent person" href="#person-p_matrona_atripaldum">matronae</a>
+                                           aliquantulum commoratus.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-itinerary"><span class="segType">itinerary</span> 
+                                           Ad <a class="ent place" href="#place-atripaldum">Atripaldum</a>, quod non longe abest a Virgiliano Monte,
+                                           quem ad solam vitam degendam opportunum esse cognovit,
+                                           pervenit.
+                                           In domo
+                                           <a class="ent person" href="#person-p_matrona_atripaldum">Matronae</a>
+                                           cuiusdam acceptus hospitio.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-penitential-limit"><span class="segType">penitential-limit</span> 
+                                           Interea quoniam circuli,
+                                           quos ad carnis macerationem induerat,
+                                           frequentius rumpebantur,
+                                           eosque totiens ferrariis ostendere
+                                           et similes fieri ab ipsis quaerere oportebat,
+                                           plausum hominum metuens vir prudentioris consilii
+                                           <a class="ent place" href="#place-salernum">Salernum</a> proficiscitur.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-penitential-limit"><span class="segType">penitential-limit</span> 
+                                           Circulos ferreos, quos portabat, ruptos invenit.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-lorica-intent"><span class="segType">lorica-intent</span> 
+                                           Sperans ibi aliquem invenire
+                                           a quo ferream loricam
+                                           numquam depositurus acciperet.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-lorica-intent"><span class="segType">lorica-intent</span> 
+                                           Vir prudentioris consilii,
+                                           ne quos secrete nudam carnem domabat palam ostendere aliis,
+                                           ut a milite quodam magni ponderis loricam,
+                                           illam numquam depositurus,
+                                           quaerens acciperet,
+                                           Salernum proficiscitur.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-lorica-acquisition"><span class="segType">lorica-acquisition</span> 
+                                           Nec eum fefellit opinio.
+                                           Nam postquam primum <a class="ent place" href="#place-salernum">Salernum</a> fuit ingressus,
+                                           quidam miles occurrens,
+                                           eius cognita voluntate,
+                                           quotquot habuit loricas ostendit
+                                           eiusque subiecit arbitrio
+                                           ut quam vellet meliorem acciperet.
+                                           Maioris itaque ponderis vestem indutus,
+                                           compos voti effectus,
+                                           gratulabundus ad predictum remeat vicum.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-lorica-acquisition"><span class="segType">lorica-acquisition</span> 
+                                           Quam statim ingresso Dei viro miles occurrit;
+                                           eius petitioni loricas,
+                                           ut meliorem reciperet,
+                                           quotquot habuit libenter ostendit;
+                                           quarum maioris ponderis unam accepit,
+                                           et illa sub veste indutus,
+                                           iterum <a class="ent place" href="#place-atripaldum">Atripaldum</a> remeat.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-lorica-secrecy"><span class="segType">lorica-secrecy</span> 
+                                           Maioris ponderis vestem indutus,
+                                           sub habitu perseverabat,
+                                           ne maceratio carnis
+                                           palam hominibus appareret.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-lorica-secrecy"><span class="segType">lorica-secrecy</span> 
+                                           Illa sub veste indutus,
+                                           nuda carne coopertus,
+                                           occulto habitu perseverabat.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-cophia-acquisition"><span class="segType">cophia-acquisition</span> 
+                                           In quo etiam,
+                                           ut galeatus secure posset ad bellum procedere,
+                                           ad modum sui capitis ferreum tegimen sibi fieri iussit,
+                                           quod vulgo cophia dicitur.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-cophia-acquisition"><span class="segType">cophia-acquisition</span> 
+                                           Et in domo praedictae
+                                           <a class="ent person" href="#person-p_matrona_atripaldum">Matronae</a>
+                                           dum commoraret,
+                                           capitis tegmen ferreum est adeptus.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-cophia-secrecy"><span class="segType">cophia-secrecy</span> 
+                                           Quam postquam Domini miles
+                                           in capite sumpsit,
+                                           eam ulterius non removit,
+                                           sicque eam latenter portavit,
+                                           ut vitae suae tempore
+                                           nemini umquam foret compertum.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-cophia-secrecy"><span class="segType">cophia-secrecy</span> 
+                                           Capiti imponens,
+                                           et a nemine compertum,
+                                           ulterius non removit.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="unit">
+               <div class="unitHead"><span class="unitN">Unit 08</span>Fons et Ursus: Empirical Discovery and Restoration of Order
+               </div>
+               <div class="unitIntro">The spring and the bear: effort and miracle are interwoven; the MS integrates the prodigy into eremitic routine (damage&#8211;repair&#8211;repetition&#8211;rebuke),
+                  while Renda adds an &#8220;empirical search/persistence&#8221; prelude and labels the episode as a catalogable miracle.
+               </div>
+               <table class="syn">
+                  <tr>
+                     <td class="col">
+                        <div class="colTitle">MS (13th century)</div>
+                     </td>
+                     <td class="col">
+                        <div class="colTitle">Renda (1581)</div>
+                        <div class="noteMargin"><span class="noteLabel">margin</span>Miraculum de Urso fontem perturbante
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+               <table class="typeRows">
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-empirical-search"><span class="segType">empirical-search</span> 
+                                           Una die Confessor Sanctus,
+                                           aquam, quam volebat in montis cacumine posse inveniri,
+                                           cum socio
+                                           <a class="ent person" href="#person-p_petrus_socius_mons">Petro</a>
+                                           cuncta perquirens,
+                                           lutum ursarum vestigiis conculcatum inspicit;
+                                           quod manibus, prius orando elevatis in caelum,
+                                           genibus flexis,
+                                           effodientes aliquantulum aquae invenere surgentis.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-persistence"><span class="segType">persistence</span> 
+                                           Mane sequenti,
+                                           pro penuria aquae non modicum solliciti,
+                                           affluentiorem quaerentes,
+                                           solito labori non parcendo,
+                                           montana discurrunt.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-discovery-damage"><span class="segType">discovery-damage</span> 
+                                             Die quadam,
+                                             cum gratia hauriendi aquam cella exiret, Dei famulus
+                                             in praedicto fonte parum aquae invenit; ursus enim veniens
+                                             fontem conculcaverat et eum fere oppilaverat.
+                                           
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-restoration-labor"><span class="segType">restoration-labor</span> 
+                                             Quid multa? Fontem restituit, domum regressus est.
+                                           
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-iterative-struggle"><span class="segType">iterative-struggle</span> 
+                                             ursus autem nihilominus,
+                                             singulis diebus adveniens,
+                                             aquam sorbebat,
+                                             fontem conculcabat.
+                                           
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-iterative-struggle"><span class="segType">iterative-struggle</span> 
+                                           At ursus pluries hoc faciens,
+                                           fontem perturbat.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-patience-limit"><span class="segType">patience-limit</span> 
+                                             Quod cum diu perpetiretur
+                                             <a class="ent person" href="#person-p_guilielmus">Guilielmus</a>,
+                                             die quadam ad hauriendum aquam egressus,
+                                             beluam bibentem invenit.
+                                           
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-patience-limit"><span class="segType">patience-limit</span> 
+                                           Cui vir Dei
+                                           unica die imperat.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-holy-rebuke"><span class="segType">holy-rebuke</span> 
+                                             Eamque his verbis alloquitur:
+                                             &laquo;Quid est quod agis?
+                                             Alieno, ut video, labori iniuriose incumbis;
+                                             aquam, quam propriis manibus ego effodio,
+                                             perturbas et sorbes.
+                                             Vade hinc et cave ulterius ne accedas&raquo;.
+                                           
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-holy-rebuke"><span class="segType">holy-rebuke</span> 
+                                           &laquo;Quid agis?
+                                           Alieno labori non parcis?
+                                           Fontem, quem manibus purgo,
+                                           tu indies post potum saepe conturbas?
+                                           Amplius cave ne venias&raquo;.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-miracle-response"><span class="segType">miracle-response</span> 
+                                             Ad cuius imperium
+                                             <a class="ent person" href="#person-p_guilielmus">venerandi patris</a>,
+                                             mox depresso in terra capite ursus,
+                                             nihil feritatis ostendens,
+                                             protinus recessit
+                                             et ad fontem amplius non est reversus.
+                                           
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-miracle-response"><span class="segType">miracle-response</span> 
+                                           Qui venerandi patris imperio,
+                                           demisso capite, ursus,
+                                           nil feritatis ostendens,
+                                           facti poenitens,
+                                           erubescens,
+                                           ac amplius non reversus,
+                                           aufugit.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="unit">
+               <div class="unitHead"><span class="unitN">Unit 09</span>De monte Virgiliano
+               </div>
+               <div class="unitIntro">Monte Virgiliano and institutional tension: the MS centers communal economy (offerings/dispensatio) and the ensuing conflict
+                  over resources, culminating in William&#8217;s speech and departure; Renda reframes the same cluster within a broader institutional
+                  narrative, embedding foundation/dedication material and explicit normative statements.
+               </div>
+               <table class="syn">
+                  <tr>
+                     <td class="col">
+                        <div class="colTitle">MS (13th century)</div>
+                     </td>
+                     <td class="col">
+                        <div class="colTitle">Renda (1581)</div>
+                        <div class="noteMargin" title="targets: #renda.u09.s01"><span class="noteLabel">margin</span>Ecclesiam Montis Virginis Sanctus erigit anno 1124 die decimo mensis Aprilis
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s02"><span class="noteLabel">margin</span>Miraculum aridi brachii Gualterii
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s03"><span class="noteLabel">margin</span>Die tertia Maii Ecclesia completa inspicitur
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s04"><span class="noteLabel">margin</span>Prima dedicatio Ecclesiae Sanctae Mariae Virginis
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s05"><span class="noteLabel">margin</span>Sanctus mutam facit loqui
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s06"><span class="noteLabel">margin</span>Lupus pro asino facit servire
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s08"><span class="noteLabel">margin</span>Exemptio facta ab Episcopo Abellinensi
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s16"><span class="noteLabel">margin</span>Sacerdotum murmuratio
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s17"><span class="noteLabel">margin</span>Primus Abbas Guilielmus
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s17"><span class="noteLabel">margin</span>Secundus Abbas loco eligitur D. Albertus nomine
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s17"><span class="noteLabel">margin</span>Regulam diui Benedicti pro norma tradit
+                        </div>
+                        <div class="noteMargin" title="targets: #renda.u09.s17"><span class="noteLabel">margin</span>Esus carnis, ouorum, &amp; casei prohibet cum suis
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+               <table class="typeRows">
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-foundation"><span class="segType">foundation</span> 
+                                           Post modicum temporis Ecclesiam ad Dei ac Sanctissimae Virginis
+                                           (a qua mons, qui Virgilianus a Mantuano Poeta, qui ibi accola fuit, dicebatur,
+                                           nunc Virginianus, a Virgine nomine sumpto, vocatur)
+                                           erigere curavit. Nam biduo (mirum dictu) orans, vix oratione finita
+                                           magna undique hominum confluente caterva, statim calcaria magna,
+                                           ut lapides essent in calcem soluti, facta est; propinquarum Civitatum auxiliis
+                                           Ecclesia incipit erigi, at ipse labori non parcens, ut solebat, in omnibus Deo gratias agens,
+                                           oratione facta, primus, subsequentibus sociis beatis
+                                           <a class="ent person" href="#person-p_iohannes_discipulus">Ioanne</a> et
+                                           <a class="ent person" href="#person-p_albertus">Alberto</a>,
+                                           Ecclesiae fundamenta fodere incipit, et fossis primo lapidem signo crucis signatum projicit intus.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-miracle-builder"><span class="segType">miracle-builder</span> 
+                                           At dum ipsa construeretur Ecclesia, quidam ligur
+                                           <a class="ent person" href="#person-p_gualterius">Gualterius</a> nomine advena,
+                                           aridum brachium habens, arte architectonica non ignarus, dum assisteret,
+                                           ad locum venit eundem, quem tamen exploratorem circumeuntem et inspicientem
+                                           Domini Confessor interrogat: &laquo;Num talis operis es artifex? Incipe operari&raquo;.
+                                           At ille brachium aridum ostendens, talia voce profudit:
+                                           &laquo;O beatissime Pater, libenter quod tua sanctitas praecipit obsecundarem obediens.
+                                           Ecce in <a class="ent place" href="#place-liguria">Liguriae</a> partibus architectonicae arte peritus,
+                                           divina puniente iustitia et meis peccatis exigentibus eam, dum turrim construerem cecidi,
+                                           ita ut hoc brachium irremediabiliter perderem&raquo;.
+                                           Quod intuens Dei Confessor confisus in Domino ei lapidem ostendit dicens:
+                                           &laquo;In nomine Iesu sume lapidem illum et aedificio compone&raquo;; qui vestigio parens,
+                                           sospitatem recuperat.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-completion-and-supply"><span class="segType">completion-and-supply</span> 
+                                           Lapidem laetus suscepit, postea ab eo sacrae Religionis habitum indutus
+                                           ac eius discipulus effectus, iugiter ipsius obsequebatur imperio.
+                                           Paucis vero diebus Ecclesia erecta fuit; de libris, paramentis indumentisque providere volens,
+                                           cum socio <a class="ent place" href="#place-salernum">Salernum</a> adiit; inde reversus
+                                           <a class="ent place" href="#place-avellinum">Avellini</a> Episcopum, ut ad Ecclesiae dedicationem
+                                           dignaretur accedere, invitavit, dicens:
+                                           &laquo;Antistes colende, cum Ecclesia ad Dei et suae Matris Sanctissimae sit in monte erecta virgineo,
+                                           die qua Deus spiritum suum igneis linguis misit in discipulos, sacrandam, ut benedicas
+                                           humiliter poscens exoro&raquo;. Ad quem Pontifex
+                                           <a class="ent person" href="#person-p_iohannes_episc_avellino">Ioannes</a> nomine:
+                                           &laquo;In die qua cupis, paratus ad dedicationem accedam&raquo;. A quo discedens, cum socio
+                                           ad praedictum rediit montem.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-dedication-frame"><span class="segType">dedication-frame</span> 
+                                           Proximo mense Maii, in die Pentecostes anno 1124, constituto die,
+                                           <a class="ent place" href="#place-avellinum">Avellanensis</a> Episcopus Dominus
+                                           <a class="ent person" href="#person-p_iohannes_episc_avellino">Ioannes</a> religiosissimus,
+                                           una cum clero suorum fratrum, ad Ecclesiae consecrationem venit; ad quam innumera
+                                           gentis multitudo confluxit.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-miracle-mute"><span class="segType">miracle-mute</span> 
+                                           In qua erat mulier quae per annos septem muta silebat; ad Sancti tamen Confessoris
+                                           interrogationem libera voce respondit. Quo viso miraculo omnes
+                                           <a class="ent person" href="#person-p_guilielmus">Guilielmum</a> Sanctum praedicare coeperunt.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-post-dedication-building"><span class="segType">post-dedication-building</span> 
+                                           Facta Ecclesiae dedicatione Episcopoque discesso, Monasterium, ut monachi cum cellulis
+                                           commode starent, construere incipit; ipse primus incipiens, sequentibus sociis.
+                                           Asello, qui erat in loco, lapides, ligna et victualia ducebat; fatigato dum mitteretur ad pascua,
+                                           Lupus invaditur; cuius dentibus dilaniatus incubum efficiebatur; quod Pater Sanctus intuens.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-miracle-wolf"><span class="segType">miracle-wolf</span> 
+                                           In nomine Gloriosae Virginis <a class="ent person" href="#person-p_guilielmus">Pater Sanctus</a>
+                                           lupo imperat quod opera quae per Asellum fierent ipse subiret; qui feritate reiecta,
+                                           capite flexo viri Dei suscipit imperia; atque inceptum ab Asino opus usque ad eius vitae spatium,
+                                           non sine aspicientium admiratione, libenter perficit; his multisque miraculis templum et Monasterium
+                                           construxit et auxit.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="missing">&#8212;</div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-exemptio"><span class="segType">exemptio</span> 
+                                           Annis duobus elapsis praedictus <a class="ent place" href="#place-avellinum">Avellanensis</a> Episcopus,
+                                           die quo Ecclesiam consecrarat, visitaturus advenit; cui Pater Sanctus se, suos, Monasterium
+                                           et omnia bona conferens, Episcopus sua pietate Monasterium, sacra, monachos ab omni onere
+                                           (sicut in privilegio talis exemptionis anno 1126 in archivo Montis Virginis ad praesens,
+                                           ut nuper facto servatur) nullo dioecesano iuri inscribi, cum consensu capituli sui,
+                                           episcopali imperio sic fieri iussit.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-setting"><span class="segType">setting</span> 
+                                           <a class="ent place" href="#place-mons_virginis">Virgiliano mons</a>, in quo cum ante latis presbiteris et nonnullis aliis fratribus habitabat, ob nimiam frigiditatis intemperantiam, nisi in
+                           tribus mensibus difficilis est et ad ascendendum valde laboriosus.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-setting"><span class="segType">setting</span> 
+                                           Quo die (ut nunc fit etiam) maxima populi multitudo confluens aurum, argentum et alia asportabat;
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-offerings"><span class="segType">offerings</span> 
+                                           tempore ergo quo poterat, maxima populi multitudo ad eum confluens, aurum, argentum et quae habere poterant
+                           ad pedes eius offerebant.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-offerings"><span class="segType">offerings</span> 
+                                           quae Pater benigne suscipiens,
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-dispensatio"><span class="segType">dispensatio</span> 
+                                           quae benigne suscipiens, tamquam bonus dispensator, quae necessaria noverat fratribus retinebat, cetera pauperibus
+                           erogabat.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-dispensatio"><span class="segType">dispensatio</span> 
+                                           necessaria monachis retinebat; alia pauperibus erogabat.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-presbyters-request"><span class="segType">presbyters-request</span> 
+                                           hec sacerdotes intuiti, avaritiae telo iam dudum percussi et ad misericordia Dei diffisi, ceperunt prius blandis
+                           vocibus venerabili patri rogando persuadere, quatinus in futuro providens, quae offerrentur non tam largius expenderet, set
+                           potius arcam inveniret, in qua ad opus ipsius ecclesiae pecunia reponderetur.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-presbyters-request"><span class="segType">presbyters-request</span> 
+                                           Quod praedicti presbyteri, per habitus susceptionem monachi effecti, a cupida avaritia ducti,
+                                           misericordia Dei diffisi, ne hoc faceret expostulabant;
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-fear-of-poverty"><span class="segType">fear-of-poverty</span> 
+                                           posse etenim fieri testabantur, quod ab hac liberalitate populus cessaret ipsique rerum necessariarum temptarentur
+                           inopia.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-fear-of-poverty"><span class="segType">fear-of-poverty</span> 
+                                           postea hoc fieri testabantur, ut populi ab hac liberalitate cessarent, ipsique inopia rerum tenerentur.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-escalation"><span class="segType">escalation</span> 
+                                           qui, postquam secus ac arbitrati sunt rem vident procedere neque eorum precibus dari assensum, testabantur
+                           enim venerabilis pater ecclesiam pecunia potius destrui quam edificari ipsosque nichil terrenum debere in saeculo possidere.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-escalation"><span class="segType">escalation</span> 
+                                           At potius iidem praeter eorum opinionem evenire vident; dentibus infrendentes res eorum meritis
+                                           acquisitas deseri et non pauperibus erogari,
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-accusation"><span class="segType">accusation</span> 
+                                           tandem insanis vocibus in clamorem prorumpunt, dicentes eum contra ius facere, cum bona ecclesiae, quae comunia
+                           sunt, quae etiam plus pro suis officiis et orationibus quam pro suis meritis offerebantur, eis invitis pauperibus erogaret.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-accusation"><span class="segType">accusation</span> 
+                                           ante Christi Confessorem prorumpunt.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-response-intro"><span class="segType">response-intro</span> 
+                                           ille vero, ad eorum clamores humiliter ac blande respondens, talibus est eos exhortatus alloquiis:
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-response-intro"><span class="segType">response-intro</span> 
+                                           Quod Dei famulus sentiens, dictis illos solatur amicis; cognoscens autem se inter illos non posse proficere.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-speech"><span class="segType">speech</span> 
+                                           &laquo; Quid est fratres mei, quod clamando perstrepitis? quid est quod inconsiderata voce tumultuamini? dixi vobis
+                           idemque replicare non piget:
+                                           rebus secularibus renuntiastis, Deum in hereditatem elegistis, ipsum solum diligite, ipsum solum possidete.
+                                           sinite quaeso secularia secularium esse, vos vero spiritualia secularibus toto corde preferte.
+                                           verum si, quod absit, id est vobis fixum in animo eaque incomutabilis sedet sententia vos pecuniae mecum id
+                           facere non posse sciatis &raquo;.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-speech"><span class="segType">speech</span> 
+                                           Constituto Monasterio, collectis capitulariter monachis alacri facie publice dixit:
+                                           &laquo;Filii, non ego quaesivi vos, sed ipsi venistis ad me? Sacrae Religionis habitum, Ecclesiam
+                                           et Monasterium aedificari quaesistis; quod potui feci. Deus est qui avibus non arantibus providet,
+                                           quod eleemosinaliter habui, sic pauperibus erogavi. In omnibus Deo gratias agite, me post haec vobis
+                                           curam non esse scio. Ideo alium superiorem
+                                           <a class="ent person" href="#person-p_albertus">Dominum Albertum</a> mihi dilectum eligo.
+                                           Pro norma Regulam primi Patris Benedicti tenete. Verum praesentes et subsequentes incolae,
+                                           et peregrini, divino mihi revelante numine, carnis, ovorum et casei esum et conductionem hoc in loco
+                                           abstinete perpetuo&raquo;.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="typeCol">
+                        <div class="seg t-departure"><span class="segType">departure</span> 
+                                           substituto ergo praeposito, quoniam inter eos se ulterius proficere non posse videbat, metuens ne ad maiora
+                           animarum detrimenta suis factis inciderent, quinque de ydiotis fratribus assumptis, inde secessit et, locorum asperitatem
+                           maiorem inquirens ad <a class="ent place" href="#place-mons_lacenus">Lacenum</a> pervenit.
+                                         
+                        </div>
+                     </td>
+                     <td class="typeCol">
+                        <div class="seg t-departure"><span class="segType">departure</span> 
+                                           Quod servatur ad praesens; ac comedere vel portare volentibus multa evenere miracula clara.
+                                           Ac illis monasticam normam traditam et substitutum sibi relinquuit
+                                           <a class="ent person" href="#person-p_albertus">Dominum Albertum</a>, et quinque idiotas monachis sibi assumptis,
+                                           in <a class="ent place" href="#place-mons_lacenus">Lacenum</a>, iuxta
+                                           <a class="ent place" href="#place-nuscana_civitas">Nuscanam civitatem</a>, perrexit in montem.
+                                         
+                        </div>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+         </div><script>
+(function(){
+  var map = L.map('placesMap');
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var markers = {};
+  var bounds = [];
+
+  (function(){
+    var id = 'mons_virginis';
+    var lat = 40.93583;
+    var lon = 14.72834;
+    var label = 'Mons Virginis';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  (function(){
+    var id = 'hierosolyma';
+    var lat = 31.789209025524954;
+    var lon = 35.22065666393375;
+    var label = 'Hierosolyma';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  (function(){
+    var id = 'apulia';
+    var lat = 41.78352857206823;
+    var lon = 15.735655875372178;
+    var label = 'Apulia';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  (function(){
+    var id = 'liguria';
+    var lat = 44.49339630559538;
+    var lon = 8.792914366726006;
+    var label = 'Liguria';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  (function(){
+    var id = 'salernum';
+    var lat = 40.68278581797082;
+    var lon = 14.771708712334146;
+    var label = 'Salernum';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  (function(){
+    var id = 'avellinum';
+    var lat = 40.92150983025359;
+    var lon = 14.79600083428309924;
+    var label = 'Avellinum';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  (function(){
+    var id = 'atripaldum';
+    var lat = 40.91689630640277;
+    var lon = 14.827539320120781;
+    var label = 'Atripaldum';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  (function(){
+    var id = 'mons_lacenus';
+    var lat = 40.8026362304321;
+    var lon = 15.113344484965413;
+    var label = 'Mons Lacenus';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  (function(){
+    var id = 'nuscana_civitas';
+    var lat = 40.8880704147824;
+    var lon = 15.089422129103854;
+    var label = 'Nuscana Civitas';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  (function(){
+    var id = 'beneventum';
+    var lat = 41.13269334132484;
+    var lon = 14.772320162776717;
+    var label = 'Beneventum';
+    var m = L.marker([lat, lon]).addTo(map).bindPopup('<b>' + label + '<br/>#' + id);
+    markers[id] = m;
+    bounds.push([lat, lon]);
+  })();
+
+  if(bounds.length){
+    map.fitBounds(bounds, {padding:[18,18]});
+  }else{
+    map.setView([41.0, 14.8], 6);
+  }
+
+  window.focusPlace = function(id){
+    if(!markers[id]) return;
+    var ll = markers[id].getLatLng();
+    map.setView(ll, 11);
+    markers[id].openPopup();
+    var el = document.getElementById('place-' + id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  };
+})();
+</script></div>
+   </body>
+</html>
